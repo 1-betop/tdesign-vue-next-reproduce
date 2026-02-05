@@ -1,21 +1,34 @@
 <script setup lang="ts">
-import { ref } from "vue";
-// import "tdesign-vue-next/dist/tdesign.min.css";
-// import { DateRangePicker } from "tdesign-vue-next";
-import { DateRangePicker } from "tdesign-vue-next/esm";
+import { computed, ref } from "vue";
+import { Select } from "tdesign-vue-next/esm";
 import "tdesign-vue-next/esm/common/style/web/_global.less";
 import "tdesign-vue-next/esm/common/style/web/theme/_index.less";
 
 defineProps<{ msg: string }>();
 
-const date = ref(["2025-12-10 00:00:00", "2025-12-10 23:59:59"]);
+const modelValue = ref(1);
+const data = ref([{ label: 1, value: 1 }]);
+const options = computed(() =>
+  data.value.map((x) => {
+    return { ...x, label: `${x.label}-A` };
+  }),
+);
+const keyword = ref("");
 </script>
 
 <template>
   <h1>{{ msg }}</h1>
 
   <div class="card">
-    <DateRangePicker v-model="date" enable-time-picker allow-input />
+    <Select
+      ref="selectRef"
+      filterable
+      @blur="keyword = ''"
+      @search="(v: string) => (keyword = v)"
+      v-model="modelValue"
+      :options
+    />
+    <button @click="() => (data[0]!.label += 1)">修改 label</button>
     <p>
       Edit
       <code>components/HelloWorld.vue</code> to test HMR
